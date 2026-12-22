@@ -2204,7 +2204,7 @@ p {
    ========================================================================== */
 .site-footer {
   padding-top: 84px;
-  padding-bottom: 36px;
+  padding-bottom: 76px;
 }
 
 .footer-grid {
@@ -2409,31 +2409,41 @@ p {
 .mobile-dock {
   display: none;
   position: fixed;
-  inset-inline: 12px;
-  bottom: 12px;
-  z-index: 70;
-  background: rgba(5, 30, 34, 0.94);
+  top: 68px;
+  inset-inline: 0;
+  z-index: 55;
+  background: rgba(5, 30, 34, 0.96);
   backdrop-filter: blur(14px);
   -webkit-backdrop-filter: blur(14px);
-  border: 1px solid rgba(255, 255, 255, 0.14);
-  border-radius: 16px;
-  padding: 8px;
-  box-shadow: 0 18px 40px rgba(3, 18, 20, 0.45);
-  grid-template-columns: 1.25fr 1fr auto;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.14);
+  padding: 8px 14px;
+  box-shadow: 0 12px 28px rgba(3, 18, 20, 0.28);
+  grid-template-columns: 1.45fr 0.85fr auto;
   gap: 8px;
+  transform: translateY(-120%);
+  opacity: 0;
+  pointer-events: none;
+  transition: transform 0.28s var(--ease-out), opacity 0.24s ease;
+}
+
+.mobile-dock.is-visible {
+  transform: translateY(0);
+  opacity: 1;
+  pointer-events: auto;
 }
 
 .mobile-dock a {
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  gap: 7px;
-  padding: 11px 12px;
-  border-radius: 11px;
+  gap: 6px;
+  padding: 9px 10px;
+  border-radius: 10px;
   font-family: var(--font-display);
-  font-size: 0.84rem;
+  font-size: 0.8rem;
   font-weight: 700;
   color: #FFFFFF;
+  white-space: nowrap;
 }
 
 .mobile-dock__call {
@@ -2445,8 +2455,8 @@ p {
 }
 
 .mobile-dock__map {
-  background: rgba(255, 255, 255, 0.12);
-  padding-inline: 14px;
+  background: rgba(255, 255, 255, 0.14);
+  padding-inline: 12px;
 }
 
 /* Scroll Reveal */
@@ -2526,17 +2536,8 @@ p {
 }
 
 @media (max-width: 720px) {
-  body {
-    padding-bottom: 84px;
-  }
   .mobile-dock {
     display: grid;
-    grid-template-columns: 1.35fr 0.9fr auto;
-  }
-  .mobile-dock a {
-    font-size: 0.8rem;
-    padding: 10px 10px;
-    white-space: nowrap;
   }
   .section {
     padding-block: 64px;

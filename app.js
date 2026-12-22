@@ -289,15 +289,22 @@
      ------------------------------------------------------------------------ */
   function initNavigation() {
     const header = document.getElementById('site-header');
+    const mobileDock = document.querySelector('.mobile-dock');
     const drawer = document.getElementById('mobile-drawer');
     const openBtn = document.getElementById('mobile-menu-open');
     const closeBtn = document.getElementById('mobile-menu-close');
 
-    window.addEventListener('scroll', () => {
+    function handleScroll() {
+      const y = window.scrollY;
       if (header) {
-        header.classList.toggle('is-scrolled', window.scrollY > 18);
+        header.classList.toggle('is-scrolled', y > 18);
       }
-    }, { passive: true });
+      if (mobileDock) {
+        mobileDock.classList.toggle('is-visible', y > 360);
+      }
+    }
+    handleScroll();
+    window.addEventListener('scroll', handleScroll, { passive: true });
 
     function setDrawer(open) {
       if (!drawer || !openBtn) return;
